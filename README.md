@@ -2,7 +2,7 @@
 
 An interactive, cinematic New Year's Eve website built as a personal 2026 gratitude experience. Visitors enter a midnight galaxy, share their name, answer five playful questions (starting with the stars), watch golden particles gather, and uncover a genuinely warm, personalized New Year's letter.
 
-## Highlights
+## Highlights 
 
 - **Midnight Galaxy × Champagne Gold × Celestial Elegance**
   - Deep midnight palette (`#070B19`, `#03040A`), champagne gold (`#D6B779`), warm ivory (`#F5F0E6`), muted lavender (`#9B8DBB`), and soft celestial blue (`#526B9A`).
