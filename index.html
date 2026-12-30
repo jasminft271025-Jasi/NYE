@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B19" />
+  <meta name="description" content="Before the clock strikes twelve — a quiet midnight journey into 2027." />
+  <title>Before the Clock Strikes Twelve</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=La+Belle+Aurore&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Living Multi-Layer Galaxy Background -->
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+  </div>
+  <div class="vignette-layer" aria-hidden="true"></div>
+
+  <!-- Desktop Custom Cursor -->
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-ring"></span>
+  </div>
+
+  <!-- Persistent Minimal Chrome -->
+  <header class="site-chrome">
+    <button
+      id="brand-mark"
+      class="brand-mark is-hidden"
+      type="button"
+      aria-label="Return to the beginning"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path
+          d="M12 2.2l1.9 6.2 6.2 1.9-6.2 1.9-1.9 6.2-1.9-6.2-6.2-1.9 6.2-1.9z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>2026</span>
+    </button>
+
+    <button
+      id="sound-toggle"
+      class="sound-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Enable ambient sound"
+    >
+      <span class="sound-icon sound-icon-off" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+      </span>
+      <span class="sound-icon sound-icon-on" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18.8 5.5a9.2 9.2 0 0 1 0 13" />
+        </svg>
+      </span>
+      <span class="sound-label">Sound</span>
+    </button>
+  </header>
+
+  <!-- Main Stage -->
+  <main id="app" class="app-stage" aria-live="polite">
+    <!-- SCREEN 1: THE ARRIVAL -->
+    <section
+      id="screen-arrival"
+      class="screen screen-arrival is-active"
+      data-screen="arrival"
+      aria-labelledby="arrival-title"
+    >
+      <div class="arrival-inner">
+        <!-- Celestial Midnight Clock / Astrolabe Motif -->
+        <div class="celestial-clock" aria-hidden="true">
+          <svg class="clock-svg" viewBox="0 0 220 220" width="176" height="176">
+            <defs>
+              <radialGradient id="clockCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F5F0E6" stop-opacity="0.95" />
+                <stop offset="28%" stop-color="#D6B779" stop-opacity="0.5" />
+                <stop offset="68%" stop-color="#9B8DBB" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#070B19" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="110" r="96" fill="url(#clockCore)" />
+            <g class="clock-ring-outer">
+              <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(214,183,121,0.28)" stroke-width="0.7" stroke-dasharray="2 6" />
+              <circle cx="110" cy="110" r="76" fill="none" stroke="rgba(214,183,121,0.22)" stroke-width="0.8" />
+            </g>
+            <g class="clock-ticks" id="clock-ticks"></g>
+            <g class="clock-orbit">
+              <ellipse cx="110" cy="110" rx="94" ry="38" transform="rotate(-24 110 110)" fill="none" stroke="rgba(155,141,187,0.28)" stroke-width="0.7" />
+              <circle cx="195" cy="72" r="2.2" fill="#D6B779" />
+            </g>
+            <circle cx="110" cy="110" r="54" fill="none" stroke="rgba(245,240,230,0.16)" stroke-width="0.7" />
+            <!-- Hands positioned just before twelve -->
+            <g class="clock-hand-hour">
+              <line x1="110" y1="110" x2="108" y2="66" stroke="rgba(245,240,230,0.82)" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <g class="clock-hand-minute">
+              <line x1="110" y1="110" x2="101" y2="45" stroke="#D6B779" stroke-width="1" stroke-linecap="round" />
+            </g>
+            <circle cx="110" cy="110" r="3.4" fill="#F5F0E6" />
+            <circle cx="110" cy="110" r="7" fill="none" stroke="rgba(214,183,121,0.55)" stroke-width="0.8" />
+            <!-- Cardinal stars -->
+            <circle cx="110" cy="22" r="2" fill="#F5F0E6" opacity="0.9" />
+            <circle cx="198" cy="110" r="1.4" fill="#D6B779" opacity="0.75" />
+            <circle cx="110" cy="198" r="1.4" fill="#D6B779" opacity="0.75" />
+            <circle cx="22" cy="110" r="1.4" fill="#D6B779" opacity="0.75" />
+          </svg>
+        </div>
+
+        <p class="eyebrow stagger-item" style="--stagger: 0">
+          <span class="eyebrow-dot"></span>
+          <span>December 31 &middot; 2026</span>
+          <span class="eyebrow-dot"></span>
+        </p>
+
+        <h1 id="arrival-title" class="arrival-title stagger-item" style="--stagger: 1">
+          Before the clock strikes twelve<span class="ellipsis-gold">...</span>
+        </h1>
+
+        <div class="arrival-copy stagger-item" style="--stagger: 2">
+          <p>
+            Another year. Another universe of possibilities. A thousand little moments that somehow became 2026.
+          </p>
+          <p class="arrival-copy-subtle">
+            Before we step into 2027, let's do something a little different.
+          </p>
+        </div>
+
+        <div class="arrival-actions stagger-item" style="--stagger: 3">
+          <button id="btn-enter" class="btn-primary btn-glow" type="button">
+            <span class="btn-text">Enter the universe</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: THE INTRODUCTION -->
+    <section
+      id="screen-intro"
+      class="screen screen-intro"
+      data-screen="intro"
+      aria-labelledby="intro-title"
+      hidden
+    >
+      <div class="intro-inner">
+        <p class="eyebrow">
+          <span>A quiet beginning</span>
+        </p>
+
+        <h2 id="intro-title" class="screen-title">
+          First things first, what should I call you?
+        </h2>
+
+        <form id="name-form" class="name-form" novalidate>
+          <div class="input-field" id="name-field">
+            <label for="visitor-name" class="sr-only">Your name</label>
+            <input
+              id="visitor-name"
+              name="visitorName"
+              type="text"
+              autocomplete="given-name"
+              maxlength="40"
+              placeholder="Type your name"
+              spellcheck="false"
+            />
+            <span class="input-underline" aria-hidden="true"></span>
+            <span class="input-glow" aria-hidden="true"></span>
+          </div>
+
+          <p id="name-feedback" class="input-feedback" role="status" aria-live="polite"></p>
+
+          <div class="intro-actions">
+            <button id="btn-name-back" class="btn-ghost" type="button">
+              <span aria-hidden="true">&larr;</span>
+              <span>Back</span>
+            </button>
+            <button id="btn-name-continue" class="btn-primary btn-glow" type="submit">
+              <span class="btn-text">Continue</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: THE QUIZ -->
+    <section
+      id="screen-quiz"
+      class="screen screen-quiz"
+      data-screen="quiz"
+      aria-labelledby="quiz-question-text"
+      hidden
+    >
+      <div class="quiz-inner">
+        <!-- Celestial Progress Bar -->
+        <div class="quiz-progress" aria-label="Question progress">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+            <div id="progress-nodes" class="progress-nodes"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="quiz-personal-hint" class="quiz-personal-hint"></span>
+            <span id="quiz-step-label" class="quiz-step-label">1 of 5</span>
+          </div>
+        </div>
+
+        <!-- Question Card Stage -->
+        <div id="quiz-stage" class="quiz-stage">
+          <div id="quiz-category-pill" class="category-pill">The Stars</div>
+
+          <h2 id="quiz-question-text" class="quiz-question"></h2>
+
+          <p id="quiz-microcopy" class="quiz-microcopy" aria-live="polite"></p>
+
+          <div id="quiz-options" class="quiz-options" role="radiogroup"></div>
+        </div>
+
+        <!-- Quiz Controls -->
+        <div class="quiz-controls">
+          <div class="quiz-controls-left">
+            <button id="btn-quiz-back" class="btn-ghost" type="button">
+              <span aria-hidden="true">&larr;</span>
+              <span>Back</span>
+            </button>
+          </div>
+
+          <div class="quiz-controls-center">
+            <button id="btn-quiz-skip" class="btn-skip" type="button" hidden>
+              <span>Not feeling this one? Give me another</span>
+              <span class="skip-icon" aria-hidden="true">&#8635;</span>
+            </button>
+          </div>
+
+          <div class="quiz-controls-right">
+            <button id="btn-quiz-next" class="btn-primary btn-sm" type="button" disabled>
+              <span class="btn-text">Next</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: THE CINEMATIC ANTICIPATION -->
+    <section
+      id="screen-anticipation"
+      class="screen screen-anticipation"
+      data-screen="anticipation"
+      aria-label="Preparing your reveal"
+      hidden
+    >
+      <div class="anticipation-inner">
+        <div class="convergence-orb" aria-hidden="true">
+          <span class="orb-halo orb-halo-outer"></span>
+          <span class="orb-halo orb-halo-inner"></span>
+          <span class="orb-core"></span>
+        </div>
+        <p id="anticipation-message" class="anticipation-message"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: THE GRAND REVEAL -->
+    <section
+      id="screen-reveal"
+      class="screen screen-reveal"
+      data-screen="reveal"
+      aria-labelledby="reveal-heading"
+      hidden
+    >
+      <div class="reveal-inner">
+        <p class="reveal-prelude">
+          One little thing before we say goodbye to 2026...
+        </p>
+
+        <article class="letter-card" id="letter-card" aria-label="Your personalized New Year letter">
+          <!-- Ambient Golden Halo Behind Card -->
+          <div class="letter-aura" aria-hidden="true"></div>
+
+          <!-- Corner Celestial Ornaments -->
+          <svg class="corner-ornament corner-tl" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <path d="M2 34V6a4 4 0 0 1 4-4h28" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65" />
+            <path d="M8 8l1.2 3.2L12.4 12.4 9.2 13.6 8 16.8l-1.2-3.2L3.6 12.4l3.2-1.2z" fill="currentColor" opacity="0.7" />
+          </svg>
+          <svg class="corner-ornament corner-tr" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <path d="M2 34V6a4 4 0 0 1 4-4h28" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65" />
+            <path d="M8 8l1.2 3.2L12.4 12.4 9.2 13.6 8 16.8l-1.2-3.2L3.6 12.4l3.2-1.2z" fill="currentColor" opacity="0.7" />
+          </svg>
+          <svg class="corner-ornament corner-bl" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <path d="M2 34V6a4 4 0 0 1 4-4h28" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65" />
+            <path d="M8 8l1.2 3.2L12.4 12.4 9.2 13.6 8 16.8l-1.2-3.2L3.6 12.4l3.2-1.2z" fill="currentColor" opacity="0.7" />
+          </svg>
+          <svg class="corner-ornament corner-br" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <path d="M2 34V6a4 4 0 0 1 4-4h28" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65" />
+            <path d="M8 8l1.2 3.2L12.4 12.4 9.2 13.6 8 16.8l-1.2-3.2L3.6 12.4l3.2-1.2z" fill="currentColor" opacity="0.7" />
+          </svg>
+
+          <div class="letter-frame">
+            <div class="letter-crest" aria-hidden="true">
+              <span class="crest-line"></span>
+              <svg viewBox="0 0 28 28" width="22" height="22">
+                <path
+                  d="M14 2l2.1 7.3L23.4 11.4l-7.3 2.1L14 20.8l-2.1-7.3L4.6 11.4l7.3-2.1z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.15"
+                  stroke-linejoin="round"
+                />
+                <circle cx="14" cy="11.4" r="1.4" fill="currentColor" />
+              </svg>
+              <span class="crest-line"></span>
+            </div>
+
+            <h2 id="reveal-heading" class="letter-salutation">
+              For <span id="letter-name"></span>
+            </h2>
+
+            <div id="letter-body" class="letter-body"></div>
+
+            <footer class="letter-signature" id="letter-signature">
+              <p class="signature-closing">With love,</p>
+              <div class="signature-name-wrap">
+                <p class="signature-name">Jashmine</p>
+                <svg class="signature-flourish" viewBox="0 0 220 20" aria-hidden="true">
+                  <path
+                    d="M6 12 C 48 16, 118 4, 212 10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <p class="signature-date">December 31, 2026</p>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Final Actions -->
+        <div class="reveal-actions" id="reveal-actions">
+          <button id="btn-replay" class="btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Read it again</span>
+          </button>
+
+          <button id="btn-copy" class="btn-primary btn-glow" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Take this little memory with you</span>
+          </button>
+
+          <button id="btn-share" class="btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.6" y1="13.5" x2="15.4" y2="17.5" />
+              <line x1="15.4" y1="6.5" x2="8.6" y2="10.5" />
+            </svg>
+            <span>Share the experience</span>
+          </button>
+
+          <button id="btn-restart" class="btn-ghost btn-restart" type="button">
+            <span>Start over</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
